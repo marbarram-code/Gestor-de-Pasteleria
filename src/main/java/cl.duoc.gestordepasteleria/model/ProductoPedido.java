@@ -4,16 +4,14 @@ package cl.duoc.gestordepasteleria.model;
 public class ProductoPedido {
     private int id;
     private String nombre;
-    private String nombreCliente;
     private String telefono;
     private double precioBase;
     private int minutosBase;
     private LocalDate fechaPedido;
     private LocalDate fechaEntrega;
 
-    protected ProductoPedido(String nombre, String nombreCliente,String telefono, double precioBase,int minutosBase, LocalDate fechaPedido, LocalDate fechaEntrega){
+    protected ProductoPedido(String nombre,String telefono, double precioBase,int minutosBase, LocalDate fechaPedido, LocalDate fechaEntrega){
         setNombre(nombre);
-        setNombreCliente(nombreCliente);
         setTelefono(telefono);
         setPrecioBase(precioBase);
         setMinutosBase(minutosBase);
@@ -27,15 +25,7 @@ public class ProductoPedido {
         if(id < 0) throw new IllegalArgumentException("")
         this.id = id;
     }
-
-    public String getNombreCliente() { return nombreCliente ; }
-
-
-    public void setNombreCliente(String nombreCliente) {
-        if (nombreCliente == null || nombreCliente.isBlank())
-            throw new IllegalArgumentException("El nombre del cliente no puede estar vacio");
-        this.nombreCliente = nombreCliente.trim();
-    }
+    
 
     public String getTelefono() {
         return telefono;
@@ -85,7 +75,6 @@ public class ProductoPedido {
             throw new IllegalArgumentException("La fecha de entrega no puede ser anterior a la fecha del pedido.");
         this.fechaEntrega = fechaEntrega;
     }
-
 
     public abstract String getTipo();
     public abstract double calcularPrecioFinal();
