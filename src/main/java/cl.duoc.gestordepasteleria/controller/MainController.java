@@ -84,14 +84,13 @@ public class MainController {
         colTiempo.setCellValueFactory(c ->
                 new SimpleStringProperty(c.getValue().calcularTiempoPreparacion() + " min"));
 
-        // Lista observable -> filtrada -> ordenada -> tabla
+        
         filtrados = new FilteredList<>(productos, p -> true);
         SortedList<ProductoPedido> ordenados = new SortedList<>(filtrados);
         ordenados.comparatorProperty().bind(tabla.comparatorProperty());
         tabla.setItems(ordenados);
         tabla.setPlaceholder(new Label("No hay productos para mostrar."));
 
-        // Filtro en tiempo real: se ejecuta en cada letra que escribe el usuario
         txtBuscar.textProperty().addListener((obs, anterior, nuevo) -> aplicarFiltro(nuevo));
 
         limpiarFormulario();
@@ -205,9 +204,6 @@ public class MainController {
         }
     }
 
-    // ------------------------------------------------------------ apoyo
-
-    /** Vuelve a leer todo desde el Repository y actualiza la lista observable. */
     private void cargarTabla() {
         if (!hayRepositorio()) {
             productos.clear();
