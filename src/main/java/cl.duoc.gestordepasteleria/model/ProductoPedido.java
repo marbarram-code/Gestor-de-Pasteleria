@@ -1,15 +1,20 @@
 package cl.duoc.gestordepasteleria.model;
 
+
 public class ProductoPedido {
     private int id;
     private String nombre;
+    private String nombreCliente;
+    private String telefono;
     private double precioBase;
     private int minutosBase;
     private LocalDate fechaPedido;
     private LocalDate fechaEntrega;
 
-    protected ProductoPedido(String nombre, double precioBase,int minutosBase, LocalDate fechaPedido, LocalDate fechaEntrega){
+    protected ProductoPedido(String nombre, String nombreCliente,String telefono, double precioBase,int minutosBase, LocalDate fechaPedido, LocalDate fechaEntrega){
         setNombre(nombre);
+        setNombreCliente(nombreCliente);
+        setTelefono(telefono);
         setPrecioBase(precioBase);
         setMinutosBase(minutosBase);
         setFechaPedido(fechaPedido);
@@ -23,11 +28,25 @@ public class ProductoPedido {
         this.id = id;
     }
 
-    public String getCodigo() { return codigo; }
-    public void setCodigo(String codigo) {
-        if (codigo == null || codigo.isBlank())
-            throw new IllegalArgumentException("El código no puede estar vacío.");
-        this.codigo = codigo.trim();
+    public String getNombreCliente() { return nombreCliente ; }
+
+
+    public void setNombreCliente(String nombreCliente) {
+        if (nombreCliente == null || nombreCliente.isBlank())
+            throw new IllegalArgumentException("El nombre del cliente no puede estar vacio");
+        this.nombreCliente = nombreCliente.trim();
+    }
+
+    public String getTelefono() {
+        return telefono;
+    }
+
+    public void setTelefono(String telefono) {
+        if(telefono == null){
+            this.telefono = "";
+        }else {
+            this.telefono = telefono.trim();
+        }
     }
 
     public String getNombre() { return nombre; }
@@ -67,12 +86,12 @@ public class ProductoPedido {
         this.fechaEntrega = fechaEntrega;
     }
 
-    // --- Lo que cada subtipo DEBE implementar (polimorfismo) ---
+
     public abstract String getTipo();
     public abstract double calcularPrecioFinal();
     public abstract int calcularTiempoPreparacion();
 
-    // --- Sobrecarga: mismo nombre, distinto parámetro ---
+
     public double calcularPrecioFinal(double porcentajeCupon) {
         if (porcentajeCupon < 0 || porcentajeCupon > 50)
             throw new IllegalArgumentException("El cupón debe estar entre 0% y 50%.");
