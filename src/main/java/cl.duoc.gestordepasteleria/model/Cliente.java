@@ -2,10 +2,10 @@ package cl.duoc.gestordepasteleria.model;
 
 public class Cliente {
     private int id;
-    private string nombre;
-    private string telefono;
+    private String nombre;
+    private String telefono;
 
-    public Cliente(string nombre, string telefono){
+    public Cliente(String nombre, String telefono){
         setNombre(nombre);
         setTelefono(telefono);
     }
@@ -17,7 +17,7 @@ public class Cliente {
         this.id = id;
     }
 
-    public string getNombre() { return nombre; }
+    public String getNombre() { return nombre; }
 
     public void setNombre(string nombre) {
         if (nombre == null || nombre.isBlank())
@@ -25,7 +25,7 @@ public class Cliente {
         this.nombre = nombre.trim();
     }
 
-    public string getTelefono() {
+    public String getTelefono() {
         return telefono;
     }
 

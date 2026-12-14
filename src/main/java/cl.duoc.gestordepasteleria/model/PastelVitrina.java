@@ -2,7 +2,7 @@ package cl.duoc.gestordepasteleria.model;
 
 public class PastelVitrina extends ProductoPedido implements Descuento {
 
-    public static final string TIPO = "Pastel Vitrina";
+    public static final String TIPO = "Pastel Vitrina";
     private static final int UMBRAL_MAYORISTA = 6;
     Private static final int MINUTOS_EXTRA_SIN_STOCK = 20;
 
@@ -10,7 +10,7 @@ public class PastelVitrina extends ProductoPedido implements Descuento {
     private int cantidadSolicitada;
     private double porcentajeDescuentoMayorista;
 
-    public PastelVitrina(string codigo, string nombre, double precioBase, int minutosBase, LocalDate fechaPedido, LocalDate fechaEntrega, int stockDisponible, int cantidadSolicitada, double porcentajeDescuentoMayorista){
+    public PastelVitrina(String codigo, String nombre, double precioBase, int minutosBase, LocalDate fechaPedido, LocalDate fechaEntrega, int stockDisponible, int cantidadSolicitada, double porcentajeDescuentoMayorista){
         super(codigo, nombre, precioBase, minutosBase, fechaPedido, fechaEntrega);
         setStockDisponible(stockDisponible);
         setCantidadSolicitada(cantidadSolicitada);
@@ -37,7 +37,7 @@ public class PastelVitrina extends ProductoPedido implements Descuento {
         this.porcentajeDescuentoMayorista = p;
     }
 
-    @Override public string getTipo() {return TIPO; }
+    @Override public String getTipo() {return TIPO; }
 
     @Override
     public double calcularPrecioFinal() {
