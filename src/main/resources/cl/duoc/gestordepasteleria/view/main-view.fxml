@@ -17,194 +17,195 @@
 <?import javafx.scene.text.Font?>
 
 <VBox prefHeight="689.0" prefWidth="1126.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.gestordepasteleria.controller.MainController">
-   <children>
-      <VBox prefHeight="671.0" prefWidth="1103.0" spacing="12.0">
-         <padding>
-            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-         </padding>
-         <children>
-            <Label text="Gestor de pedidos de pastelería">
-               <font>
-                  <Font name="System Bold" size="18.0" />
-               </font>
-            </Label>
-            <HBox prefHeight="100.0" prefWidth="200.0" spacing="16.0" VBox.vgrow="ALWAYS">
-               <children>
-                  <VBox minWidth="340.0" prefWidth="340.0" spacing="10.0">
-                     <children>
-                        <Label text="Datos generales" />
-                        <GridPane hgap="10.0" vgap="8.0">
-                          <columnConstraints>
-                            <ColumnConstraints hgrow="SOMETIMES" minWidth="118.0" prefWidth="100.0" />
-                            <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="100.0" />
-                          </columnConstraints>
-                          <rowConstraints>
-                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                          </rowConstraints>
-                           <children>
-                              <Label text="Nombre:" />
-                              <Label text="Teléfono:" GridPane.rowIndex="1" />
-                              <Label text="Tipo:" GridPane.rowIndex="2" />
-                              <Label text="Precio Base:" GridPane.rowIndex="3" />
-                              <Label text="Minutos base:" GridPane.rowIndex="4" />
-                              <Label text="Fecha pedido:" GridPane.rowIndex="5" />
-                              <Label text="Fecha entrega:" GridPane.rowIndex="6" />
-                              <ComboBox fx:id="cbTipo" prefHeight="25.0" prefWidth="206.0" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="2">
-                                 <GridPane.margin>
-                                    <Insets right="5.0" />
-                                 </GridPane.margin>
-                              </ComboBox>
-                              <TextField fx:id="txtNombre" GridPane.columnIndex="1">
-                                 <GridPane.margin>
-                                    <Insets right="5.0" />
-                                 </GridPane.margin>
-                              </TextField>
-                              <TextField fx:id="txtTelefono" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                                 <GridPane.margin>
-                                    <Insets right="5.0" />
-                                 </GridPane.margin>
-                              </TextField>
-                              <TextField fx:id="txtPrecioBase" GridPane.columnIndex="1" GridPane.rowIndex="3">
-                                 <GridPane.margin>
-                                    <Insets right="5.0" />
-                                 </GridPane.margin>
-                              </TextField>
-                              <TextField fx:id="txtMinutosBase" prefHeight="25.0" prefWidth="196.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
-                                 <GridPane.margin>
-                                    <Insets right="5.0" />
-                                 </GridPane.margin>
-                              </TextField>
-                              <DatePicker fx:id="dpFechaPedido" prefHeight="25.0" prefWidth="137.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                              <DatePicker fx:id="dpFechaEntrega" prefHeight="25.0" prefWidth="138.0" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-                           </children>
-                        </GridPane>
-                        <Separator prefWidth="200.0" />
-                        <VBox prefHeight="155.0" prefWidth="340.0" spacing="8.0">
-                           <children>
-                              <Label text="Pastel Personalizado">
-                                 <font>
-                                    <Font name="Times New Roman Bold" size="12.0" />
-                                 </font>
-                              </Label>
-                              <GridPane fx:id="boxPersonalizado">
-                                <columnConstraints>
-                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                                </columnConstraints>
-                                <rowConstraints>
-                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                </rowConstraints>
-                                 <children>
-                                    <Label text="Porciones:" />
-                                    <Label text="Temática:" GridPane.rowIndex="1" />
-                                    <Label text="Mensaje escrito:" GridPane.rowIndex="2" />
-                                    <Label text="Recargo diseño:" GridPane.rowIndex="3" />
-                                    <TextField fx:id="txtPorciones" GridPane.columnIndex="1">
-                                       <GridPane.margin>
-                                          <Insets right="50.0" />
-                                       </GridPane.margin>
-                                    </TextField>
-                                    <TextField fx:id="txtTematica" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                                       <GridPane.margin>
-                                          <Insets right="5.0" />
-                                       </GridPane.margin>
-                                    </TextField>
-                                    <TextField fx:id="txtMensajeEscrito" GridPane.columnIndex="1" GridPane.rowIndex="2">
-                                       <GridPane.margin>
-                                          <Insets right="5.0" />
-                                       </GridPane.margin>
-                                    </TextField>
-                                    <TextField fx:id="txtRecargoDiseno" GridPane.columnIndex="1" GridPane.rowIndex="3">
-                                       <GridPane.margin>
-                                          <Insets right="50.0" />
-                                       </GridPane.margin>
-                                    </TextField>
-                                 </children>
-                              </GridPane>
-                           </children>
+    <children>
+        <VBox prefHeight="671.0" prefWidth="1103.0" spacing="12.0">
+            <padding>
+                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+            <children>
+                <Label text="Gestor de pedidos de pastelería">
+                    <font>
+                        <Font name="System Bold" size="18.0" />
+                    </font>
+                </Label>
+                <HBox prefHeight="100.0" prefWidth="200.0" spacing="16.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <VBox minWidth="340.0" prefWidth="340.0" spacing="10.0">
+                            <children>
+                                <Label text="Datos generales" />
+                                <GridPane hgap="10.0" vgap="8.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="118.0" prefWidth="100.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="100.0" />
+                                    </columnConstraints>
+                                    <rowConstraints>
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    </rowConstraints>
+                                    <children>
+                                        <Label text="Nombre:" />
+                                        <Label text="Teléfono:" GridPane.rowIndex="1" />
+                                        <Label text="Tipo:" GridPane.rowIndex="2" />
+                                        <Label text="Precio Base:" GridPane.rowIndex="3" />
+                                        <Label text="Minutos base:" GridPane.rowIndex="4" />
+                                        <Label text="Fecha pedido:" GridPane.rowIndex="5" />
+                                        <Label text="Fecha entrega:" GridPane.rowIndex="6" />
+                                        <ComboBox fx:id="cbTipo" prefHeight="25.0" prefWidth="206.0" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                            <GridPane.margin>
+                                                <Insets right="5.0" />
+                                            </GridPane.margin>
+                                        </ComboBox>
+                                        <TextField fx:id="txtNombre" GridPane.columnIndex="1">
+                                            <GridPane.margin>
+                                                <Insets right="5.0" />
+                                            </GridPane.margin>
+                                        </TextField>
+                                        <TextField fx:id="txtTelefono" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                            <GridPane.margin>
+                                                <Insets right="5.0" />
+                                            </GridPane.margin>
+                                        </TextField>
+                                        <TextField fx:id="txtPrecioBase" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                            <GridPane.margin>
+                                                <Insets right="5.0" />
+                                            </GridPane.margin>
+                                        </TextField>
+                                        <TextField fx:id="txtMinutosBase" prefHeight="25.0" prefWidth="196.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                                            <GridPane.margin>
+                                                <Insets right="5.0" />
+                                            </GridPane.margin>
+                                        </TextField>
+                                        <DatePicker fx:id="dpFechaPedido" prefHeight="25.0" prefWidth="137.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                        <DatePicker fx:id="dpFechaEntrega" prefHeight="25.0" prefWidth="138.0" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                    </children>
+                                </GridPane>
+                                <Separator prefWidth="200.0" />
+                                <VBox prefHeight="155.0" prefWidth="340.0" spacing="8.0">
+                                    <children>
+                                        <Label text="Pastel Personalizado">
+                                            <font>
+                                                <Font name="Times New Roman Bold" size="12.0" />
+                                            </font>
+                                        </Label>
+                                        <GridPane fx:id="boxPersonalizado">
+                                            <columnConstraints>
+                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                            </columnConstraints>
+                                            <rowConstraints>
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                            </rowConstraints>
+                                            <children>
+                                                <Label text="Porciones:" />
+                                                <Label text="Temática:" GridPane.rowIndex="1" />
+                                                <Label text="Mensaje escrito:" GridPane.rowIndex="2" />
+                                                <Label text="Recargo diseño:" GridPane.rowIndex="3" />
+                                                <TextField fx:id="txtPorciones" GridPane.columnIndex="1">
+                                                    <GridPane.margin>
+                                                        <Insets right="50.0" />
+                                                    </GridPane.margin>
+                                                </TextField>
+                                                <TextField fx:id="txtTematica" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                                    <GridPane.margin>
+                                                        <Insets right="5.0" />
+                                                    </GridPane.margin>
+                                                </TextField>
+                                                <TextField fx:id="txtMensaje" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                                    <GridPane.margin>
+                                                        <Insets right="5.0" />
+                                                    </GridPane.margin>
+                                                </TextField>
+                                                <TextField fx:id="txtRecargoDiseno" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                                    <GridPane.margin>
+                                                        <Insets right="50.0" />
+                                                    </GridPane.margin>
+                                                </TextField>
+                                            </children>
+                                        </GridPane>
+                                    </children>
+                                </VBox>
+                                <Separator prefWidth="200.0" />
+                                <VBox prefHeight="150.0" prefWidth="340.0" spacing="8.0">
+                                    <children>
+                                        <Label text="Pasteles de vitrina">
+                                            <font>
+                                                <Font name="Times New Roman Bold" size="12.0" />
+                                            </font>
+                                        </Label>
+                                        <GridPane fx:id="boxVitrina">
+                                            <columnConstraints>
+                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                            </columnConstraints>
+                                            <rowConstraints>
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                            </rowConstraints>
+                                            <children>
+                                                <Label text="Stock Disponible:" />
+                                                <Label text="Cantidad Solicitada:" GridPane.rowIndex="1" />
+                                                <Label text="Dto.Mayorista(%):" GridPane.rowIndex="2" />
+                                                <TextField fx:id="txtStock" GridPane.columnIndex="1">
+                                                    <GridPane.margin>
+                                                        <Insets right="5.0" />
+                                                    </GridPane.margin>
+                                                </TextField>
+                                                <TextField fx:id="txtCantidad" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                                    <GridPane.margin>
+                                                        <Insets right="5.0" />
+                                                    </GridPane.margin>
+                                                </TextField>
+                                                <TextField fx:id="txtDescuentoMayorista" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                                    <GridPane.margin>
+                                                        <Insets right="5.0" />
+                                                    </GridPane.margin>
+                                                </TextField>
+                                            </children>
+                                        </GridPane>
+                                        <Separator prefWidth="200.0" />
+                                    </children>
+                                </VBox>
+                            </children>
                         </VBox>
-                        <Separator prefWidth="200.0" />
-                        <VBox prefHeight="150.0" prefWidth="340.0" spacing="8.0">
-                           <children>
-                              <Label text="Pastelesc de vitrina">
-                                 <font>
-                                    <Font name="Times New Roman Bold" size="12.0" />
-                                 </font>
-                              </Label>
-                              <GridPane fx:id="boxVitrina">
-                                <columnConstraints>
-                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                                </columnConstraints>
-                                <rowConstraints>
-                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                </rowConstraints>
-                                 <children>
-                                    <Label text="Stock Disponible:" />
-                                    <Label text="Cantidad Solicitada:" GridPane.rowIndex="1" />
-                                    <Label text="Dto.Mayorista(%):" GridPane.rowIndex="2" />
-                                    <TextField fx:id="txtStockDisponible" GridPane.columnIndex="1">
-                                       <GridPane.margin>
-                                          <Insets right="5.0" />
-                                       </GridPane.margin>
-                                    </TextField>
-                                    <TextField fx:id="txtCantidadSolicitada" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                                       <GridPane.margin>
-                                          <Insets right="5.0" />
-                                       </GridPane.margin>
-                                    </TextField>
-                                    <TextField fx:id="txtDescuentoMayorista" GridPane.columnIndex="1" GridPane.rowIndex="2">
-                                       <GridPane.margin>
-                                          <Insets right="5.0" />
-                                       </GridPane.margin>
-                                    </TextField>
-                                 </children>
-                              </GridPane>
-                              <Separator prefWidth="200.0" />
-                           </children>
+                        <VBox prefHeight="200.0" prefWidth="100.0" spacing="8.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <TextField fx:id="txtBuscar" promptText="Buscar por nombre o tipo" />
+                                <TableView fx:id="tabla" prefHeight="420.0" prefWidth="715.0">
+                                    <columns>
+                                        <TableColumn fx:id="colId" prefWidth="75.0" text="ID" />
+                                        <TableColumn fx:id="colNombre" prefWidth="120.0" text="Nombre" />
+                                        <TableColumn fx:id="colTipo" prefWidth="124.0" text="Tipo" />
+                                        <TableColumn fx:id="colEntrega" prefWidth="123.0" text="Entrega" />
+                                        <TableColumn fx:id="colTiempo" prefWidth="163.0" text="Tiempo(min)" />
+                                        <TableColumn fx:id="colPrecio" prefWidth="124.0" text="Precio final" />
+                                    </columns>
+                                    <VBox.margin>
+                                        <Insets left="5.0" right="5.0" top="5.0" />
+                                    </VBox.margin>
+                                </TableView>
+                                <Button mnemonicParsing="false" onAction="#onEditar" prefHeight="25.0" prefWidth="88.0" text="Editar" />
+                                <Button mnemonicParsing="false" onAction="#onEliminar" prefHeight="25.0" prefWidth="87.0" text="Eliminar" />
+                            </children>
                         </VBox>
-                     </children>
-                  </VBox>
-                  <VBox prefHeight="200.0" prefWidth="100.0" spacing="8.0" HBox.hgrow="ALWAYS">
-                     <children>
-                        <TextField fx:id="txtBuscar" promptText="Buscar por nombre o tipo" />
-                        <TableView fx:id="tabla" prefHeight="420.0" prefWidth="715.0">
-                          <columns>
-                            <TableColumn fx:id="colId" prefWidth="75.0" text="ID" />
-                            <TableColumn fx:id="colNombre" prefWidth="75.0" text="Nombre" />
-                              <TableColumn fx:id="colEntrega" prefWidth="75.0" text="Entrega" />
-                              <TableColumn fx:id="colTiempo" prefWidth="75.0" text="Tiempo(min)" />
-                              <TableColumn fx:id="colPrecio" prefWidth="75.0" text="Precio final" />
-                          </columns>
-                           <VBox.margin>
-                              <Insets left="5.0" right="5.0" top="5.0" />
-                           </VBox.margin>
-                        </TableView>
-                        <Button mnemonicParsing="false" onAction="#onEditar" prefHeight="25.0" prefWidth="88.0" text="Editar" />
-                        <Button mnemonicParsing="false" onAction="#onEliminar" prefHeight="25.0" prefWidth="87.0" text="Eliminar" />
-                     </children>
-                  </VBox>
-               </children>
-            </HBox>
-            <HBox prefHeight="31.0" prefWidth="1096.0" spacing="8.0">
-               <children>
-                  <Button fx:id="bntRegistrar" defaultButton="true" mnemonicParsing="false" onAction="#onRegistrar" prefWidth="100.0" text="Registrar" />
-                  <Button fx:id="bntCancelar" mnemonicParsing="false" onAction="#onCancelar" prefWidth="100.0" text="Cancelar" />
-               </children>
-            </HBox>
-            <Label fx:id="lblMensaje" maxWidth="1097.0" minHeight="34.0" prefHeight="34.0" prefWidth="1097.0" wrapText="true" />
-         </children>
-      </VBox>
-   </children>
+                    </children>
+                </HBox>
+                <HBox prefHeight="31.0" prefWidth="1096.0" spacing="8.0">
+                    <children>
+                        <Button fx:id="btnRegistrar" defaultButton="true" mnemonicParsing="false" onAction="#onRegistrar" prefWidth="100.0" text="Registrar" />
+                        <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#onCancelar" prefWidth="100.0" text="Cancelar" />
+                    </children>
+                </HBox>
+                <Label fx:id="lblMensaje" maxWidth="1097.0" minHeight="34.0" prefHeight="34.0" prefWidth="1097.0" wrapText="true" />
+            </children>
+        </VBox>
+    </children>
 </VBox>

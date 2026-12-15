@@ -1,10 +1,12 @@
 package cl.duoc.gestordepasteleria.model;
 
+import java.time.LocalDate;
+
 public class PastelVitrina extends ProductoPedido implements Descuento {
 
     public static final String TIPO = "Pastel Vitrina";
     private static final int UMBRAL_MAYORISTA = 6;
-    Private static final int MINUTOS_EXTRA_SIN_STOCK = 20;
+    private static final int MINUTOS_EXTRA_SIN_STOCK = 20;
 
     private int stockDisponible;
     private int cantidadSolicitada;
@@ -19,7 +21,7 @@ public class PastelVitrina extends ProductoPedido implements Descuento {
 
     public int getStockDisponible() { return stockDisponible; }
 
-    public void setStockDisponible(int stockDisponiblle) {
+    public void setStockDisponible(int stockDisponible) {
         if(stockDisponible < 0) throw new IllegalArgumentException("El stock no puede ser negativo");
         this.stockDisponible = stockDisponible;
     }
@@ -27,13 +29,13 @@ public class PastelVitrina extends ProductoPedido implements Descuento {
     public int getCantidadSolicitada() { return cantidadSolicitada; }
 
     public void setCantidadSolicitada(int cantidadSolicitada) {
-        if (cantidadSolicitada <= 0) throw new IllegalArgumentException("La cantiodad solicitada debe ser mayor a 0");
+        if (cantidadSolicitada <= 0) throw new IllegalArgumentException("La cantidad solicitada debe ser mayor a 0");
         this.cantidadSolicitada = cantidadSolicitada;
     }
 
     public double getPorcentajeDescuentoMayorista() {return porcentajeDescuentoMayorista ; }
     public void setPorcentajeDescuentoMayorista(double p){
-        if ( p < 0 || p > 100) trow new IllegalArgumentException("El descuento mayorista debe estar entre 0 y 100%");
+        if ( p < 0 || p > 100) throw new IllegalArgumentException("El descuento mayorista debe estar entre 0 y 100%");
         this.porcentajeDescuentoMayorista = p;
     }
 
@@ -63,3 +65,4 @@ public class PastelVitrina extends ProductoPedido implements Descuento {
 
 
 }
+

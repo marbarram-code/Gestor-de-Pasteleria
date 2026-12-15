@@ -1,23 +1,28 @@
 package cl.duoc.gestordepasteleria.controller;
 
-import cl.duoc.gestordepasteleria.dao.ProductoPedidoDAO;
 import cl.duoc.gestordepasteleria.dao.PersistenciaException;
-import cl.duoc.gestordepasteleria.model.ProductoPedido;
 import cl.duoc.gestordepasteleria.model.PastelPersonalizado;
 import cl.duoc.gestordepasteleria.model.PastelVitrina;
-import cl.duoc.gestordepasteleria.dao.ProductoPedidoDAOmysql;
+import cl.duoc.gestordepasteleria.model.ProductoPedido;
+import cl.duoc.gestordepasteleria.repository.PedidoRepository;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.GridPane;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 
@@ -46,7 +51,7 @@ public class MainController {
     @FXML private TextField txtRecargoDiseno;
 
 
-    @FXML private TextField boxVitrina;
+    @FXML private GridPane boxVitrina;
     @FXML private TextField txtStock;
     @FXML private TextField txtCantidad;
     @FXML private TextField txtDescuentoMayorista;
@@ -58,7 +63,8 @@ public class MainController {
     @FXML private TextField txtBuscar;
     @FXML private TableView<ProductoPedido> tabla;
     @FXML private TableColumn<ProductoPedido, Integer> colId;
-    @FXML private TableColumn<ProductoPedido, String> colNombre;@FXML private TableColumn<ProductoPedido, String> colTipo;
+    @FXML private TableColumn<ProductoPedido, String> colNombre;
+    @FXML private TableColumn<ProductoPedido, String> colTipo;
     @FXML private TableColumn<ProductoPedido, String> colEntrega;
     @FXML private TableColumn<ProductoPedido, String> colTiempo;
     @FXML private TableColumn<ProductoPedido, String> colPrecio;
@@ -75,7 +81,6 @@ public class MainController {
 
         colId.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getId()));
         colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipo()));
-        colCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCodigo()));
         colNombre.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNombre()));
         colEntrega.setCellValueFactory(c ->
                 new SimpleStringProperty(c.getValue().getFechaEntrega().format(FORMATO_FECHA)));
@@ -84,7 +89,7 @@ public class MainController {
         colTiempo.setCellValueFactory(c ->
                 new SimpleStringProperty(c.getValue().calcularTiempoPreparacion() + " min"));
 
-        
+
         filtrados = new FilteredList<>(productos, p -> true);
         SortedList<ProductoPedido> ordenados = new SortedList<>(filtrados);
         ordenados.comparatorProperty().bind(tabla.comparatorProperty());
@@ -106,10 +111,6 @@ public class MainController {
         if (!hayRepositorio()) {
             return;
         }
-        if (enEdicion == null){
-            mostrarError("No puede dejar en blanco la edicion.")
-            return;
-        }
 
         ProductoPedido producto;
         try {
@@ -120,8 +121,8 @@ public class MainController {
                 fechaPedido = enEdicion.getFechaPedido();
             }
             producto = crearDesdeFormulario(fechaPedido);
-            }catch (IllegalArgumentException e){
-            mostrarError.(e.getMessenge());
+        }catch (IllegalArgumentException e){
+            mostrarError(e.getMessage());
             return;
         }
 
@@ -153,7 +154,7 @@ public class MainController {
         enEdicion = seleccionado;
         cbTipo.setValue(seleccionado.getTipo());
         cbTipo.setDisable(true);
-        txtCodigo.setText(seleccionado.getCodigo());
+        txtTelefono.setText(seleccionado.getTelefono());
         txtNombre.setText(seleccionado.getNombre());
         txtPrecioBase.setText(String.valueOf(seleccionado.getPrecioBase()));
         txtMinutosBase.setText(String.valueOf(seleccionado.getMinutosBase()));
@@ -172,7 +173,7 @@ public class MainController {
 
         btnRegistrar.setText("Guardar cambios");
         btnCancelar.setDisable(false);
-        txtCodigo.requestFocus();
+        txtNombre.requestFocus();
         mostrarInfo("Editando " + describir(seleccionado) + ". Modifica los datos y presiona Guardar cambios.");
     }
 
@@ -220,7 +221,7 @@ public class MainController {
     private void aplicarFiltro(String criterio) {
         String texto = (criterio == null) ? "" : criterio.trim().toLowerCase(LOCALE_CL);
         filtrados.setPredicate(p -> texto.isEmpty()
-                || p.getCodigo().toLowerCase(LOCALE_CL).contains(texto)
+                || p.getTelefono().toLowerCase(LOCALE_CL).contains(texto)
                 || p.getNombre().toLowerCase(LOCALE_CL).contains(texto)
                 || p.getTipo().toLowerCase(LOCALE_CL).contains(texto));
     }
@@ -238,8 +239,8 @@ public class MainController {
         if (tipo == null) {
             throw new IllegalArgumentException("Selecciona el tipo de producto.");
         }
-        String codigo = txtCodigo.getText();
         String nombre = txtNombre.getText();
+        String telefono = txtTelefono.getText();
         double precioBase = leerDecimal(txtPrecioBase.getText(), "Precio base");
         int minutosBase = leerEntero(txtMinutosBase.getText(), "Minutos base");
         LocalDate fechaEntrega = dpFechaEntrega.getValue();
@@ -248,13 +249,13 @@ public class MainController {
         }
 
         if (PastelPersonalizado.TIPO.equals(tipo)) {
-            return new PastelPersonalizado(codigo, nombre, precioBase, minutosBase, fechaPedido, fechaEntrega,
+            return new PastelPersonalizado(nombre, telefono, precioBase, minutosBase, fechaPedido, fechaEntrega,
                     leerEntero(txtPorciones.getText(), "Porciones"),
                     txtTematica.getText(),
                     txtMensaje.getText(),
                     leerDecimal(txtRecargoDiseno.getText(), "Recargo de diseño"));
         }
-        return new PastelVitrina(codigo, nombre, precioBase, minutosBase, fechaPedido, fechaEntrega,
+        return new PastelVitrina(nombre,telefono, precioBase, minutosBase, fechaPedido, fechaEntrega,
                 leerEntero(txtStock.getText(), "Stock disponible"),
                 leerEntero(txtCantidad.getText(), "Cantidad solicitada"),
                 leerDecimal(txtDescuentoMayorista.getText(), "Descuento mayorista (%)"));
@@ -279,14 +280,15 @@ public class MainController {
     private void actualizarCamposPorTipo() {
         boolean esPersonalizado = PastelPersonalizado.TIPO.equals(cbTipo.getValue());
         boolean esVitrina = PastelVitrina.TIPO.equals(cbTipo.getValue());
-        gridPersonalizado.setDisable(!esPersonalizado);
-        gridVitrina.setDisable(!esVitrina);
+        boxPersonalizado.setDisable(!esPersonalizado);
+        boxVitrina.setDisable(!esVitrina);
     }
 
     private void limpiarFormulario() {
         enEdicion = null;
         cbTipo.setDisable(false);
         cbTipo.setValue(null);
+        txtTelefono.clear();
         txtNombre.clear();
         txtPrecioBase.clear();
         txtMinutosBase.clear();
@@ -305,7 +307,7 @@ public class MainController {
     }
 
     private String describir(ProductoPedido producto) {
-        return producto.getCodigo() + " (" + producto.getTipo() + ")";
+        return producto.getNombre() + " (" + producto.getTipo() + ")";
     }
 
     private String formatearPrecio(double precio) {
@@ -330,10 +332,3 @@ public class MainController {
         lblMensaje.setText(mensaje);
     }
 }
-
-
-
-
-
-
-        }

@@ -1,7 +1,8 @@
 package cl.duoc.gestordepasteleria.model;
 
+import java.time.LocalDate;
 
-public class ProductoPedido {
+public abstract class ProductoPedido {
     private int id;
     private String nombre;
     private String telefono;
@@ -22,10 +23,10 @@ public class ProductoPedido {
     public int getId() { return id;}
 
     public void setId(int id) {
-        if(id < 0) throw new IllegalArgumentException("")
+        if(id < 0) throw new IllegalArgumentException("El id no puede ser negativo.");
         this.id = id;
     }
-    
+
 
     public String getTelefono() {
         return telefono;
