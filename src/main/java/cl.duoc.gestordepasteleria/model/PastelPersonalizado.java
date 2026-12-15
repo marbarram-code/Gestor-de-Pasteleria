@@ -1,36 +1,76 @@
 package cl.duoc.gestordepasteleria.model;
 
-public class PastelPersonalizado extends ProductoPedido {
+import java.time.LocalDate;
 
-    private String sabor;
-    private String tamano;
-    private String dedicatoria;
-    private double recargo;
+public class PastelPersonalizado extends ProductoPedido implements Descuento {
 
-    public PastelPersonalizado(int id, String nombre, double precioBase, int cantidad,
-                               int tiempoPreparacionMin, String sabor, String tamano,
-                               String dedicatoria, double recargo) {
-        super(id, nombre, precioBase, cantidad, tiempoPreparacionMin);
-        this.sabor = sabor;
-        this.tamano = tamano;
-        this.dedicatoria = dedicatoria;
-        this.recargo = recargo;
+    public static final String TIPO = "Pastel Personalizado";
+    private static final double RECARGO_ESTRUCTURAL = 0.10;
+    private static final int MINUTOS_POR_PORCION = 6;
+    private static final int MINUTOS_FIJOS = 45;
+
+    private int porciones;
+    private String tematica;
+    private String mensajeEscrito;
+    private double recargoDiseno;
+
+    public PastelPersonalizado(String codigo, String nombre, double precioBase, int minutosBase,
+                               LocalDate fechaPedido, LocalDate fechaEntrega,
+                               int porciones, String tematica, String mensajeEscrito, double recargoDiseno) {
+        super(codigo, nombre, precioBase, minutosBase, fechaPedido, fechaEntrega);
+        setPorciones(porciones);
+        setTematica(tematica);
+        setMensajeEscrito(mensajeEscrito);
+        setRecargoDiseno(recargoDiseno);
     }
 
-    public double calcularSubtotal() {
-        double unitarioConRecargo = getPrecioBase() + recargo;
-        return unitarioConRecargo * getCantidad();
+    public int getPorciones() { return porciones; }
+    public void setPorciones(int porciones) {
+        if (porciones <= 0) throw new IllegalArgumentException("Las porciones deben ser mayores que cero.");
+        this.porciones = porciones;
     }
 
-    public String getSabor() { return sabor; }
-    public void setSabor(String sabor) { this.sabor = sabor; }
+    public String getTematica() { return tematica; }
+    public void setTematica(String tematica) {
+        if (tematica == null || tematica.isBlank())
+            throw new IllegalArgumentException("La temática no puede estar vacía.");
+        this.tematica = tematica.trim();
+    }
 
-    public String getTamano() { return tamano; }
-    public void setTamano(String tamano) { this.tamano = tamano; }
+    public String getMensajeEscrito() { return mensajeEscrito; }
+    public void setMensajeEscrito(String mensajeEscrito) {
+        this.mensajeEscrito = (mensajeEscrito == null) ? "" : mensajeEscrito.trim();  // opcional
+    }
 
-    public String getDedicatoria() { return dedicatoria; }
-    public void setDedicatoria(String dedicatoria) { this.dedicatoria = dedicatoria; }
+    public double getRecargoDiseno() { return recargoDiseno; }
+    public void setRecargoDiseno(double recargoDiseno) {
+        if (recargoDiseno < 0) throw new IllegalArgumentException("El recargo de diseño no puede ser negativo.");
+        this.recargoDiseno = recargoDiseno;
+    }
 
-    public double getRecargo() { return recargo; }
-    public void setRecargo(double recargo) { this.recargo = recargo; }
+    @Override public String getTipo() { return TIPO; }
+
+    @Override
+    public double calcularPrecioFinal() {
+        double precio = getPrecioBase() + recargoDiseno;
+        if (porciones > 20) {
+            precio += getPrecioBase() * RECARGO_ESTRUCTURAL;
+        }
+        return precio;
+    }
+
+    @Override
+    public int calcularTiempoPreparacion() {
+        return getMinutosBase() + (porciones * MINUTOS_POR_PORCION) + MINUTOS_FIJOS;
+    }
+
+    @Override
+    public double aplicarDescuento(double porcentaje) {
+        return calcularPrecioFinal(porcentaje);
+    }
+
+    @Override
+    public boolean esElegibleDescuento() {
+        return porciones > 20;
+    }
 }

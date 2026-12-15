@@ -2,7 +2,7 @@ package cl.duoc.gestordepasteleria.repository;
 
 import cl.duoc.gestordepasteleria.dao.PersistenciaException;
 import cl.duoc.gestordepasteleria.dao.ProductoPedidoDAO;
-import cl.duoc.gestordepasteleria.model.Pedido;
+import cl.duoc.gestordepasteleria.model.ProductoPedido;
 
 import java.util.List;
 
@@ -14,23 +14,25 @@ public class PedidoRepository {
         this.dao = dao;
     }
 
-    public Pedido guardar(Pedido pedido) throws PersistenciaException {
-        if (pedido == null) {
-            throw new PersistenciaException("El pedido es obligatorio.");
+    public void registrar(ProductoPedido producto) throws PersistenciaException {
+        if (producto == null) {
+            throw new PersistenciaException("El producto es obligatorio.");
         }
-        pedido.recalcularTotal();
-        return dao.crearPedido(pedido);
+        dao.registrar(producto);
     }
 
-    public List<Pedido> obtenerTodos() throws PersistenciaException {
-        return dao.listarPedidosConDetalle();
+    public void actualizar(ProductoPedido producto) throws PersistenciaException {
+        if (producto == null || producto.getId() <= 0) {
+            throw new PersistenciaException("El producto a actualizar no es válido.");
+        }
+        dao.actualizar(producto);
     }
 
-    public void cambiarEstado(int pedidoId, String estado) throws PersistenciaException {
-        dao.actualizarEstadoPedido(pedidoId, estado);
+    public void eliminar(int id) throws PersistenciaException {
+        dao.eliminar(id);
     }
 
-    public void eliminar(int pedidoId) throws PersistenciaException {
-        dao.eliminarPedido(pedidoId);
+    public List<ProductoPedido> obtenerTodos() throws PersistenciaException {
+        return dao.listarTodos();
     }
 }

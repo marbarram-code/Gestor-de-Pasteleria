@@ -1,15 +1,16 @@
 package cl.duoc.gestordepasteleria.dao;
 
-import cl.duoc.gestordepasteleria.model.Pedido;
+import cl.duoc.gestordepasteleria.model.ProductoPedido;
+
 import java.util.List;
 
 public interface ProductoPedidoDAO {
 
-    Pedido crearPedido(Pedido pedido) throws PersistenciaException;
+    void registrar(ProductoPedido producto) throws PersistenciaException;
 
-    List<Pedido> listarPedidosConDetalle() throws PersistenciaException;
+    void actualizar(ProductoPedido producto) throws PersistenciaException;
 
-    void actualizarEstadoPedido(int pedidoId, String nuevoEstado) throws PersistenciaException;
+    void eliminar(int id) throws PersistenciaException;
 
-    void eliminarPedido(int pedidoId) throws PersistenciaException;
+    List<ProductoPedido> listarTodos() throws PersistenciaException;
 }
